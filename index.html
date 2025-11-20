@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="desktop">
+        <div class="desktop-icons">
+            <div class="icon" data-app="thispc">
+                <div class="icon-image">
+                    <img src="icons/pc.png" alt="This PC">
+                </div>
+                <div class="icon-label">This PC</div>
+            </div>
+            <div class="icon" data-app="recyclebin">
+                <div class="icon-image">
+                    <img src="icons/recyclebin.png" alt="Recycle Bin">
+                </div>
+                <div class="icon-label">Recycle Bin</div>
+            </div>
+            <div class="icon" data-app="edge">
+                <div class="icon-image">
+                    <img src="icons/edge.png" alt="Edge">
+                </div>
+                <div class="icon-label">Microsoft Edge</div>
+            </div>
+            <div class="icon" data-app="explorer">
+                <div class="icon-image">
+                    <img src="icons/file-explorer.png" alt="File Explorer">
+                </div>
+                <div class="icon-label">File Explorer</div>
+            </div>
+            <div class="icon" data-app="settings">
+                <div class="icon-image">
+                    <img src="icons/settings.png" alt="Settings">
+                </div>
+                <div class="icon-label">Settings</div>
+            </div>
+            <div class="icon" data-app="calculator">
+                <div class="icon-image">
+                    <img src="icons/calculator.png" alt="Calculator">
+                </div>
+                <div class="icon-label">Calculator</div>
+            </div>
+        </div>
+
+        <div class="windows-container"></div>
+
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <div class="start-button">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="3" width="8" height="8" rx="1"/>
+                        <rect x="13" y="3" width="8" height="8" rx="1"/>
+                        <rect x="3" y="13" width="8" height="8" rx="1"/>
+                        <rect x="13" y="13" width="8" height="8" rx="1"/>
+                    </svg>
+                </div>
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            
+            <div class="taskbar-center">
+                <div class="pinned-apps"></div>
+            </div>
+
+            <div class="taskbar-right">
+                <div class="system-tray">
+                    <div class="tray-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                    </div>
+                    <div class="tray-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                    </div>
+                </div>
+                <div class="datetime" id="datetime">
+                    <div class="time">12:00 PM</div>
+                    <div class="date">1/1/2024</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="start-menu hidden">
+            <div class="start-header">
+                <input type="text" class="start-search" placeholder="Search for apps, settings, and documents">
+            </div>
+            <div class="start-body">
+                <div class="pinned-section">
+                    <div class="section-title">Pinned</div>
+                    <div class="app-grid">
+                        <div class="start-app" data-app="thispc">
+                            <div class="start-app-icon">
+                                <img src="icons/pc.png" alt="This PC">
+                            </div>
+                            <div class="start-app-name">This PC</div>
+                        </div>
+                        <div class="start-app" data-app="edge">
+                            <div class="start-app-icon">
+                                <img src="icons/edge.png" alt="Edge">
+                            </div>
+                            <div class="start-app-name">Edge</div>
+                        </div>
+                        <div class="start-app" data-app="explorer">
+                            <div class="start-app-icon">
+                                <img src="icons/file-explorer.png" alt="Explorer">
+                            </div>
+                            <div class="start-app-name">Explorer</div>
+                        </div>
+                        <div class="start-app" data-app="settings">
+                            <div class="start-app-icon">
+                                <img src="icons/settings.png" alt="Settings">
+                            </div>
+                            <div class="start-app-name">Settings</div>
+                        </div>
+                        <div class="start-app" data-app="calculator">
+                            <div class="start-app-icon">
+                                <img src="icons/calculator.png" alt="Calculator">
+                            </div>
+                            <div class="start-app-name">Calculator</div>
+                        </div>
+                        <div class="start-app" data-app="recyclebin">
+                            <div class="start-app-icon">
+                                <img src="icons/recyclebin.png" alt="Recycle Bin">
+                            </div>
+                            <div class="start-app-name">Recycle Bin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="start-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-name">User</div>
+                </div>
+                <div class="power-button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                        <line x1="12" y1="2" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
